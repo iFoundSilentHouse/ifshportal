@@ -1,0 +1,31 @@
+on launch:
+dev blog format (REST-based)
+    frontend https://www.freecodecamp.org/news/build-a-blog-website-with-ghost-api-and-nextjs/
+        home page
+            header
+                search bar https://dev.to/atultrp/how-to-create-a-search-bar-using-tailwind-css-in-next-js-1oh9
+            footer
+            homepage content & layout
+        dev_notes page
+            posting format: [title, author, date, tags, text[with basic formatting], referenced_pictures]
+            posts queue
+            pagination
+            filtering
+        links page
+            links page content & layout
+        test with postman
+    backend https://www.baeldung.com/spring-boot-react-crud
+        spring boot api with postgre-sql 
+question-based design
+translation to: [Rus, Eng, Deu]
+launch everything in tomcat
+
+v 2:
+    add accounts: [name, e-mail, avatar, description, produced comments]
+        add o-auth and captcha
+    dev_notes:
+        add comments posting format
+        add rss subscription
+    add 3d-mess page
+    host in i2p and onion
+        if i2p || onion add torrents page
