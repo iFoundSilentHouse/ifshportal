@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 6677",
+    "dev": "next dev --turbopack -p 80",
     "build": "next build",
-    "start": "next start -p 6677",
+    "start": "next start -p 80",
     "lint": "next lint",
-    "json-server": "npx json-server mocker-jsonserv.json -p 6678",
-    
+    "json-server": "npx json-server mocker-jsonserv.json -p 3002",
+
     "dev:with-json-server": "npm run dev & npm run json-server",
     "start:with-json-server": "npm run start & npm run json-server"
   },

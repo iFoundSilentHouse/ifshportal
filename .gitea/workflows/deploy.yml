@@ -1,0 +1,79 @@
+name: Deploy Next.js App (Same Server)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Deploy Locally
+      run: |
+        # Set variables
+        APP_DIR="/root/blog/lsblog"
+        PRIVATE_DIR="/root/blog/private"
+        APP_NAME="nextjs-app"
+        
+        echo "=== Starting Local Deployment ==="
+        
+        # Navigate to app directory
+        cd $APP_DIR
+        
+        # Pull latest changes
+        echo "Pulling latest changes..."
+        git pull origin main
+        
+        # Install pnpm if not installed
+        if ! command -v pnpm &> /dev/null; then
+          echo "Installing pnpm..."
+          npm install -g pnpm
+        fi
+        
+        # Install dependencies
+        echo "Installing dependencies..."
+        pnpm install
+        
+        # Copy files from private directory
+        if [ -d "$PRIVATE_DIR" ]; then
+          echo "Copying files from private directory..."
+          cp -r $PRIVATE_DIR/* $APP_DIR/ 2>/dev/null || true
+          # Copy hidden files (like .env) but ignore . and ..
+          find $PRIVATE_DIR -name ".*" -not -name "." -not -name ".." -exec cp {} $APP_DIR/ \; 2>/dev/null || true
+        fi
+        
+        # Build Next.js app
+        echo "Building Next.js application..."
+        pnpm build
+        
+        # Check if PM2 is installed
+        if ! command -v pm2 &> /dev/null; then
+          echo "Installing PM2..."
+          npm install -g pm2
+        fi
+        
+        # Manage PM2 process
+        echo "Managing application process..."
+        
+        # Stop existing process if running
+        if pm2 list | grep -q $APP_NAME; then
+          echo "Stopping existing application..."
+          pm2 stop $APP_NAME
+          pm2 delete $APP_NAME
+        fi
+        
+        # Start the application
+        echo "Starting application: pnpm start:with-json-server"
+        pm2 start "pnpm start:with-json-server" --name $APP_NAME
+        
+        # Save PM2 configuration
+        pm2 save
+        
+        echo "=== Deployment Complete ==="
+        echo "Application is running at: $APP_DIR"
+        pm2 status $APP_NAME
