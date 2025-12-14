@@ -43,3 +43,5 @@ next-env.d.ts
 # Personal
 notes.txt
 old/
+sandbox
+mocker-jsonserv.json

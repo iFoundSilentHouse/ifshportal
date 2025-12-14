@@ -1,3 +1,5 @@
+alpha (I need it to start badly):
+    anything to post text
 on launch:
 dev blog format (REST-based)
     frontend https://www.freecodecamp.org/news/build-a-blog-website-with-ghost-api-and-nextjs/
@@ -7,7 +9,7 @@ dev blog format (REST-based)
             footer
             homepage content & layout
         dev_notes page
-            posting format: [title, author, date, tags, text[with basic formatting], referenced_pictures]
+            posting format: [title, author, date, tags, grade(just a note/tutorial/announce) text[with basic formatting], referenced_pictures]
             posts queue
             pagination
             filtering

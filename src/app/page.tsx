@@ -1,10 +1,6 @@
-import Image from "next/image";
-import Header from "./header"
-
-export default function Home() {
+export default function About() {
   return (
-    <div className="grid items-center justify-items-center">
-      <Header></Header>
+    <div className="">
     </div>
   );
 }
