@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Legshooter",
-  description: "Legshooter personal page and programming blog",
+  title: "iFoundSilentHouse",
+  description: "iFoundSilentHouse personal page and programming blog",
 };
 
 export default function RootLayout({
@@ -28,11 +28,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen border border-black`}
       >
-        <Header></Header>
-        {children}
-        <Footer></Footer>
+        <Header />
+        <main className="flex-1 min-h-0 relative overflow-auto border border-y-black border-x-white">
+          <div className="absolute inset-0 w-full h-full">
+            {children}
+          </div>
+        </main>
+        <Footer />
       </body>
     </html>
   );

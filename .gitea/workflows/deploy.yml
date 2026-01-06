@@ -30,14 +30,15 @@ jobs:
         git pull origin main
         
         # Install pnpm if not installed
-        if ! command -v pnpm &> /dev/null; then
-          echo "Installing pnpm..."
-          npm install -g pnpm
-        fi
+        #if ! command -v pnpm &> /dev/null; then
+        #  echo "Installing pnpm..."
+        #  npm install -g pnpm
+        #fi
         
-        # Install dependencies
-        echo "Installing dependencies..."
-        pnpm install
+        cd $APP_DIR
+        
+        # Устанавливаем зависимости
+        #pnpm install
         
         # Copy files from private directory
         if [ -d "$PRIVATE_DIR" ]; then

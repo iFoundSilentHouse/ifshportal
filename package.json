@@ -1,5 +1,5 @@
 {
-  "name": "firstnext",
+  "name": "ifshportal",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,11 +8,12 @@
     "start": "next start -p 80",
     "lint": "next lint",
     "json-server": "npx json-server mocker-jsonserv.json -p 3002",
-
     "dev:with-json-server": "npm run dev & npm run json-server",
     "start:with-json-server": "npm run start & npm run json-server"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.2",
     "date-fns": "^4.1.0",
     "dotenv": "^16.4.7",
     "json-server": "1.0.0-beta.3",
@@ -20,13 +21,16 @@
     "postman": "^0.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-icons": "^5.4.0"
+    "react-icons": "^5.4.0",
+    "react-three": "^0.9.7",
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.182.0",
     "eslint": "^9",
     "eslint-config-next": "15.1.4",
     "postcss": "^8",

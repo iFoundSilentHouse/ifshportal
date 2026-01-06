@@ -19,3 +19,9 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer components {
+    .skill-table td {
+        @apply border border-gray-300 p-2;
+    }
+}

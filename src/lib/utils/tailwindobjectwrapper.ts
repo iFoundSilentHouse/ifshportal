@@ -1,0 +1,1 @@
+export default function tailwindObjectWrapper(obj: object) { return Object.values(obj).join(' ') }
