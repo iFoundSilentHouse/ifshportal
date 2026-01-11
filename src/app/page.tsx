@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import FirstLevelText from '@/components/firstleveltext';
 import HorrorLink from '@/components/horrorlink';
+import RemoteSvg from '@/components/remotesvg';
 import tailwindObjectWrapper from '@/lib/utils/tailwindobjectwrapper'
 const githuburl: string = process.env.GH_URL!;
 const email: string = process.env.EMAIL!;
@@ -55,7 +56,7 @@ export default function About() {
       <p>As you can see there I contributed to <HorrorLink blue href="https://voidlinux.org/">void linux</HorrorLink> packages a little. I use void as daily driver cause I like their philosophy of stable rolling-release updates and that void took the best from BSD and GNU—Linux world. It’d be nice if it gets some more recognition so go check it out please.</p>
       
       <ul className="mt-4 grid gap-2">Lately I found new hobby - solving coding problems on sites that externally save my progress. You can track my hillariously poor achievements on:
-        <HorrorLink href="https://www.codewars.com/users/iFoundSilentHouse/"><Image src="https://www.codewars.com/users/iFoundSilentHouse/badges/small" alt="Codewars Badge" width={300} height={20} /></HorrorLink>
+        <HorrorLink href="https://www.codewars.com/users/iFoundSilentHouse/"><RemoteSvg src="https://www.codewars.com/users/iFoundSilentHouse/badges/small" alt="Codewars Profile" width={300} height={20} /></HorrorLink>
         <HorrorLink href="https://leetcode.com/u/HHrBDP0xE2/"><Image src="https://img.shields.io/badge/LeetCode-000000?style=for-the-badge&logo=LeetCode&logoColor=#d16c06" alt="Leetcode Profile" width={111} height={28} /></HorrorLink>
       </ul>
       
