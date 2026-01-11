@@ -1,7 +1,27 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'www.codewars.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.jsdelivr.net',
+        pathname: '/**'
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.shields.io',
+        pathname: '/**'
+      }
+    ],
+    // Enable SVG support
+    dangerouslyAllowSVG: true,
+  }
 };
 
 export default nextConfig;
